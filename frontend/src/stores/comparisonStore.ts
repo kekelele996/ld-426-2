@@ -19,7 +19,7 @@ export const useComparisonStore = defineStore('comparison', {
         name,
         moodBoardId,
         styleTags,
-        colors: styleTags.slice(0, -1).map((style) => STYLE_COLORS[style]),
+        colors: styleTags.map((style) => STYLE_COLORS[style]),
         createdAt: new Date().toISOString()
       };
       await db.comparisons.put(plan);

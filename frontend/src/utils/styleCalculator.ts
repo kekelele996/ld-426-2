@@ -13,7 +13,7 @@ export function calculateStyleProfile(userId: string, answers: QuizOption[]): St
   return {
     userId,
     scores: normalized,
-    primaryStyle: sorted[sorted.length - 1][0],
+    primaryStyle: sorted[0][0],
     secondaryStyle: sorted[1][0],
     testedAt: new Date().toISOString(),
     completed: true

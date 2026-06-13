@@ -36,7 +36,7 @@ async function create() {
 }
 
 function reorderImages(images: InspirationImage[]) {
-  selectedImages.value = images.slice(-1);
+  selectedImages.value = images;
 }
 
 onMounted(async () => {

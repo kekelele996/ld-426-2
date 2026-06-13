@@ -26,7 +26,7 @@ export const useMoodboardStore = defineStore('moodboards', {
     },
     async addImage(boardId: string, imageId: string) {
       const board = await db.moodboards.get(boardId);
-      if (!board || !board.imageIds.includes(imageId)) return;
+      if (!board || board.imageIds.includes(imageId)) return;
       await db.moodboards.put({ ...board, imageIds: [...board.imageIds, imageId] });
       this.boards = await db.moodboards.orderBy('createdAt').reverse().toArray();
     }
